@@ -3,14 +3,14 @@ import { CommonModule } from '@angular/common';
 import { AuthService } from '../../services/auth.service';
 import { WindowService } from '../../services/window.service';
 import { LoginWindowComponent } from '../login-window/login-window.component';
+import { SignupWindowComponent } from '../signup-window/signup-window.component';
 import { map } from 'rxjs/operators';
-import { Observable } from 'rxjs';
-import { Subscription } from 'rxjs';
+import { Observable, Subscription } from 'rxjs';
 
 @Component({
   selector: 'app-dashboard',
   standalone: true,
-  imports: [CommonModule, LoginWindowComponent],
+  imports: [CommonModule, LoginWindowComponent, SignupWindowComponent],
   templateUrl: './dashboard.component.html',
   styleUrls: ['./dashboard.component.css']
 })
@@ -20,6 +20,8 @@ export class DashboardComponent implements OnInit, OnDestroy {
 
   // observable indicating whether the login window is open
   public loginWindowOpen$!: Observable<boolean>;
+  // observable indicating whether the signup window is open
+  public signupWindowOpen$!: Observable<boolean>;
 
   private timerId: any;
   private _subs = new Subscription();
@@ -28,10 +30,14 @@ export class DashboardComponent implements OnInit, OnDestroy {
   constructor(public auth: AuthService, public windowService: WindowService) {}
 
   ngOnInit(): void {
-    // initialize loginWindowOpen$ here so windowService exists
+    // initialize loginWindowOpen$ and signupWindowOpen$ here so windowService exists
     this.loginWindowOpen$ = this.windowService.openWindows$.pipe(
       map(ws => !!ws.find(w => w.id === 'login-window' && w.isOpen))
     );
+    this.signupWindowOpen$ = this.windowService.openWindows$.pipe(
+      map(ws => !!ws.find(w => w.id === 'signup-window' && w.isOpen))
+    );
+
     this._subs.add(this.windowService.openWindows$.subscribe(ws => console.debug('[Dashboard] openWindows$', ws)));
     this.updateDateTime();
     // Update once per minute; 30s for a slightly more responsive clock while staying light.

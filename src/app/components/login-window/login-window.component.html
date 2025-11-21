@@ -8,7 +8,7 @@
   </div>
 
   <div class="window-body">
-    <h2 class="welcome">Welcome, Please login to access the system.</h2>
+    <h2 class="welcome">Welcome, Please login!</h2>
 
     <form (submit)="submit(); $event.preventDefault();" class="login-form" novalidate>
       <label class="field-label">Username</label>
@@ -21,5 +21,10 @@
         <button type="submit" class="btn-primary">Sign in</button>
       </div>
     </form>
+
+    <div class="signup-hint">
+      <span>Need an account?</span>
+      <button type="button" class="signup-link" (click)="openSignup()">Click Here</button>
+    </div>
   </div>
 </div>

@@ -12,6 +12,11 @@
       <ng-container *ngIf="loginWindowOpen$ | async">
         <app-login-window></app-login-window>
       </ng-container>
+
+      <!-- Render signup window when open -->
+      <ng-container *ngIf="signupWindowOpen$ | async">
+        <app-signup-window></app-signup-window>
+      </ng-container>
     </div>
 
   </main>
@@ -41,10 +46,14 @@
     </div>
 
     <div class="taskbar-center">
-      <!-- Render icons for open windows -->
-      <ng-container *ngIf="(windowService.openWindows$ | async) as windows">
-        <ng-container *ngFor="let w of windows">
-          <button *ngIf="w.isOpen" class="taskbar-icon" (click)="windowService.toggle(w.id)">
+      <ng-container *ngIf="{ list: windowService.openWindows$ | async, active: windowService.activeWindowId$ | async } as vm">
+        <ng-container *ngFor="let w of vm.list">
+          <button
+            *ngIf="w.isOpen"
+            class="taskbar-icon"
+            [class.taskbar-icon--active]="w.id === vm.active"
+            (click)="windowService.toggle(w.id)"
+          >
             <span class="taskbar-icon-emoji">{{ w.icon }}</span>
           </button>
         </ng-container>

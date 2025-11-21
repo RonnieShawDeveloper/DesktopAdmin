@@ -3,6 +3,7 @@ import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { WindowService } from '../../services/window.service';
 import { AuthService } from '../../services/auth.service';
+import { SignupWindowComponent } from '../signup-window/signup-window.component'; // type reference only
 
 @Component({
   selector: 'app-login-window',
@@ -39,6 +40,8 @@ export class LoginWindowComponent implements OnInit, OnDestroy {
       el.style.top = `${Math.max((vh - rect.height) / 2, 0)}px`;
       el.style.left = `${Math.max((vw - rect.width) / 2, 0)}px`;
       el.style.opacity = '1';
+      // mark this window as focused when it appears
+      this.windowService.focus(this.id);
     });
   }
 
@@ -55,6 +58,8 @@ export class LoginWindowComponent implements OnInit, OnDestroy {
     this.offset.x = ev.clientX - rect.left;
     this.offset.y = ev.clientY - rect.top;
     this.isDragging = true;
+    // focus login window when user interacts with it
+    this.windowService.focus(this.id);
     window.addEventListener('mousemove', this.onMouseMove);
     window.addEventListener('mouseup', this.onMouseUp);
   }
@@ -87,6 +92,11 @@ export class LoginWindowComponent implements OnInit, OnDestroy {
     // call auth service
     this.auth.login(this.username.trim());
     this.close();
+  }
+
+  openSignup() {
+    // open signup window via WindowService; use a memoized id and icon
+    this.windowService.open('signup-window', 'Sign up', '📝');
   }
 
   // drag listeners are attached/detached on window in startDrag/onMouseUp

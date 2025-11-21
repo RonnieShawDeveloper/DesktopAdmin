@@ -222,7 +222,8 @@
   position: absolute;
 }
 
-/* Taskbar center icons (open windows) */
+/* Focused window could be raised further via an additional class if needed later */
+
 .taskbar-icon {
   border: none;
   background: transparent;
@@ -235,6 +236,12 @@
   border-radius: 8px;
   cursor: pointer;
   box-shadow: none; /* remove any default border/shadow */
+}
+
+/* Active/focused window icon */
+.taskbar-icon--active {
+  background-color: rgba(248, 113, 113, 0.35); /* semi-transparent red */
+  box-shadow: 0 0 0 1px rgba(127, 29, 29, 0.18);
 }
 
 .taskbar-icon:focus {
