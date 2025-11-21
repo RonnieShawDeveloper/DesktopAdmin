@@ -1,0 +1,13 @@
+/* global styles intentionally removed to show unstyled app */
+
+/* Reset default body/html spacing and hide scrollbars for the SPA shell */
+html,
+body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  width: 100%;
+  overflow: hidden; /* prevent scrollbars from appearing around the dashboard */
+}
+
+/* existing content intentionally minimal */

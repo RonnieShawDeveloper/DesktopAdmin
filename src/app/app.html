@@ -1,0 +1,26 @@
+<main>
+  <router-outlet></router-outlet>
+</main>
+
+@if (showFullscreenHint()) {
+  <section class="fullscreen-hint" aria-live="polite">
+    <div class="fullscreen-hint__content">
+      <p>
+        For the best desktop experience, run this app in fullscreen.
+        Press <strong>F11</strong> or use the button below.
+      </p>
+      <div class="fullscreen-hint__actions">
+        <button type="button" (click)="requestFullscreen()">Go fullscreen</button>
+        <button type="button" (click)="dismissFullscreenHint()">Not now</button>
+      </div>
+    </div>
+  </section>
+}
+
+<!-- * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * -->
+<!-- * * * * * * * * * * * The content above * * * * * * * * * * * * -->
+<!-- * * * * * * * * * * is only a placeholder * * * * * * * * * * * -->
+<!-- * * * * * * * * * * and can be replaced.  * * * * * * * * * * * -->
+<!-- * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * -->
+<!-- * * * * * * * * * * End of Placeholder  * * * * * * * * * * * * -->
+<!-- * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * -->

@@ -1,0 +1,59 @@
+<div class="desktop-root" aria-label="Desktop background">
+  <main class="desktop-area">
+    <div class="desktop-branding" aria-hidden="true">
+      <h1 class="desktop-branding-title">JET-OS</h1>
+      <p class="desktop-branding-subtitle">THE OPERATING SYSTEM DESIGNED FOR LAW ENFORCEMENT</p>
+    </div>
+    <!-- ...existing / future desktop icons and windows will render here... -->
+
+    <!-- Window overlay container -->
+    <div class="windows-overlay">
+      <!-- Render login window when open -->
+      <ng-container *ngIf="loginWindowOpen$ | async">
+        <app-login-window></app-login-window>
+      </ng-container>
+    </div>
+
+  </main>
+
+  <footer class="taskbar" aria-label="Taskbar">
+    <div class="taskbar-left">
+      <!-- Placeholder for Start button / pinned apps -->
+
+      <!-- Show login button when logged OUT -->
+      <ng-container *ngIf="!(auth.isLoggedIn$ | async); else loggedInTpl">
+        <button class="footer-login" (click)="onLoginClick()" aria-label="Login">
+          <span class="footer-login-emoji" aria-hidden="true">🔒</span>
+          <span class="footer-login-text">LOGIN</span>
+        </button>
+      </ng-container>
+
+      <!-- When logged in show the user's name and a logout control -->
+      <ng-template #loggedInTpl>
+        <div class="footer-user">
+          <span class="footer-user-name">{{ (auth.currentUser$ | async)?.name }}</span>
+          <button class="footer-logout" (click)="onLogoutClick()" aria-label="Logout">
+            <span aria-hidden="true">🔓</span>
+          </button>
+        </div>
+      </ng-template>
+
+    </div>
+
+    <div class="taskbar-center">
+      <!-- Render icons for open windows -->
+      <ng-container *ngIf="(windowService.openWindows$ | async) as windows">
+        <ng-container *ngFor="let w of windows">
+          <button *ngIf="w.isOpen" class="taskbar-icon" (click)="windowService.toggle(w.id)">
+            <span class="taskbar-icon-emoji">{{ w.icon }}</span>
+          </button>
+        </ng-container>
+      </ng-container>
+    </div>
+
+    <div class="taskbar-right" aria-label="Current time and date">
+      <span class="taskbar-datetime-time">{{ currentTime }}</span>
+      <span class="taskbar-datetime-date">{{ currentDate }}</span>
+    </div>
+  </footer>
+</div>

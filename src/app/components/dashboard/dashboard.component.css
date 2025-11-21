@@ -1,0 +1,276 @@
+/* intentionally left blank to ensure no styling */
+
+.desktop-root {
+  min-height: 100vh;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  /* Deeper, more vivid blue animated gradient background */
+  background: radial-gradient(circle at top left, #0030a0 0, #021b79 30%, #001133 80%);
+  background-size: 200% 200%;
+  animation: desktopGradient 30s ease-in-out infinite;
+  color: #f9fbff;
+  /* Hide scrollbars on the dashboard */
+  overflow: hidden;
+}
+
+.desktop-area {
+  flex: 1 1 auto;
+  position: relative;
+  overflow: hidden;
+}
+
+.desktop-branding {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  pointer-events: none; /* let clicks pass through to future icons/windows */
+}
+
+.desktop-branding-title {
+  margin: 0 0 10px;
+  font-size: clamp(4rem, 10vw, 7rem); /* bigger headline */
+  font-weight: 900; /* heavy, blocky weight */
+  letter-spacing: 0.22em; /* more spacing for a logo feel */
+  color: rgba(15, 23, 42, 0.5); /* dark blue-ish with ~50% transparency */
+  text-transform: uppercase;
+}
+
+.desktop-branding-subtitle {
+  margin: 0;
+  font-size: clamp(0.8rem, 1.6vw, 1.1rem);
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  color: rgba(15, 23, 42, 0.5);
+  text-transform: uppercase;
+}
+
+/* Windows 11-style taskbar */
+.taskbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 6px 16px; /* a bit more vertical padding overall */
+  height: 56px;
+  background-color: #f1f1f3;
+  color: #111827;
+  /* Shadow only on top edge to create separation from desktop */
+  box-shadow: 0 -1px 0 rgba(15, 23, 42, 0.08),
+              0 -4px 12px rgba(15, 23, 42, 0.2);
+  backdrop-filter: blur(6px);
+}
+
+.taskbar-left,
+.taskbar-center,
+.taskbar-right {
+  display: flex;
+  align-items: center;
+}
+
+.taskbar-left {
+  flex: 1 1 0;
+  justify-content: flex-start;
+  gap: 8px;
+}
+
+/* Login button styles */
+.footer-login {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px; /* slightly increased gap for better visual spacing with larger text */
+  padding: 8px 14px; /* slightly more padding to accommodate larger content */
+  border-radius: 10px;
+  border: none;
+  background-color: #ffdede; /* light red for visibility */
+  color: #6b0f0f; /* darker red text for contrast */
+  box-shadow: 0 8px 20px rgba(11, 22, 39, 0.35); /* stronger, darker shadow */
+  cursor: pointer;
+  font-weight: 800; /* bolder text */
+  font-size: 0.95rem; /* slightly larger base size */
+}
+
+.footer-login:focus {
+  outline: 2px solid rgba(107, 15, 15, 0.22);
+  outline-offset: 2px;
+}
+
+.footer-login:hover {
+  filter: brightness(0.96);
+  transform: translateY(-1px);
+}
+
+.footer-login-emoji {
+  font-size: 1.3rem; /* larger emoji */
+  line-height: 1;
+}
+
+.footer-login-text {
+  letter-spacing: 0.14em;
+  font-weight: 800; /* ensure the text label is bold */
+  font-size: 0.95rem; /* match the button text size */
+}
+
+.taskbar-center {
+  flex: 1 1 0;
+  justify-content: center;
+  display: flex;
+  gap: 8px;
+  align-items: center; /* vertically center icons */
+  height: 100%;
+}
+
+.taskbar-fullscreen-hint {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background-color: rgba(15, 23, 42, 0.08);
+  color: #111827;
+  font-size: 0.8rem;
+  white-space: nowrap;
+}
+
+.taskbar-fullscreen-text {
+  opacity: 0.9;
+}
+
+.taskbar-fullscreen-button {
+  border: none;
+  border-radius: 999px;
+  padding: 4px 10px;
+  font-size: 0.8rem;
+  cursor: pointer;
+  background-color: #2563eb;
+  color: #f9fafb;
+}
+
+.taskbar-right {
+  flex: 1 1 0;
+  justify-content: flex-end;
+  /* Stack time above date like Windows clock */
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 2px;
+  font-size: 1rem; /* larger base size for both lines */
+  line-height: 1.2;
+  text-align: right;
+  padding: 4px 0 4px 12px; /* extra vertical padding so it isn't tight to the bar edges */
+}
+
+.taskbar-datetime-time {
+  font-weight: 400; /* not bold */
+  font-size: 1.05rem; /* slightly larger than date */
+}
+
+.taskbar-datetime-date {
+  font-weight: 400; /* not bold */
+  opacity: 0.9;
+}
+
+/* User display and logout button styles */
+.footer-user {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: transparent;
+}
+
+.footer-user-name {
+  font-weight: 700;
+  color: #0f172a;
+  font-size: 0.95rem;
+}
+
+.footer-logout {
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  padding: 6px;
+  border-radius: 8px;
+  transition: background-color 120ms ease, transform 80ms ease;
+}
+
+.footer-logout:hover {
+  background: rgba(0,0,0,0.04);
+  transform: translateY(-1px);
+}
+
+.footer-logout span {
+  font-size: 1.1rem;
+}
+
+/* Window overlay container so floating windows can be positioned above the desktop */
+.windows-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 60; /* above desktop but below any global chrome */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none; /* allow clicks to pass through except for window elements */
+}
+
+/* Ensure window elements inside the overlay accept pointer events */
+.windows-overlay .window {
+  pointer-events: auto;
+  position: absolute;
+}
+
+/* Taskbar center icons (open windows) */
+.taskbar-icon {
+  border: none;
+  background: transparent;
+  padding: 2px; /* 2px padding around icon as requested */
+  width: calc(56px - 4px); /* match taskbar height minus padding */
+  height: calc(56px - 4px);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 8px;
+  cursor: pointer;
+  box-shadow: none; /* remove any default border/shadow */
+}
+
+.taskbar-icon:focus {
+  outline: 2px solid rgba(37,99,235,0.18);
+  outline-offset: 2px;
+}
+
+.taskbar-icon:hover {
+  background: rgba(15,23,42,0.04);
+}
+
+.taskbar-icon-emoji {
+  font-size: 3rem; /* much larger emoji - approx twice previous */
+  line-height: 1;
+}
+
+@keyframes desktopGradient {
+  0% {
+    background-position: 0 50%;
+  }
+  25% {
+    background-position: 50% 0;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  75% {
+    background-position: 50% 100%;
+  }
+  100% {
+    background-position: 0 50%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .desktop-root {
+    animation: none;
+  }
+}
